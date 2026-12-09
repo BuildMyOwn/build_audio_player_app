@@ -5,6 +5,9 @@ options:
     iOS: "17.0"
   createIntermediateGroups: true
   generateEmptyDirectories: true
+packages:
+  KitPluginRuntime:
+    path: Packages/KitPluginRuntime
 
 targets:
   AudioPlayerApp:
@@ -47,6 +50,8 @@ targets:
         GENERATE_INFOPLIST_FILE: NO
         CODE_SIGN_STYLE: Automatic
         ENABLE_USER_SCRIPT_SANDBOXING: YES
+    dependencies:
+      - package: KitPluginRuntime
 
 schemes:
   AudioPlayerApp:

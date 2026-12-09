@@ -1,12 +1,42 @@
+import KitPluginRuntime
 import SwiftUI
 
-/// 第 1 章只有骨架：先把 App 跑起来，确认工程、签名与部署目标都没问题。
+/// 装配状态面板：在插件交出界面之前，宿主先把「谁被装配了、按什么顺序」摊开给人看。
+///
+/// 装配顺序由依赖拓扑决定，不是清单书写顺序——面板的价值就在于让这件事可见。
 struct RootView: View {
+    let host: PluginHost
+
     var body: some View {
-        ContentUnavailableView(
-            "还没有功能",
-            systemImage: "music.note",
-            description: Text("第 1 章只搭工程骨架，插件从第 2 章开始接入。")
-        )
+        // 插件交出来的视图自带导航栈，宿主不能再包一层。
+        if let library = host.view(.library) {
+            library
+        } else {
+            statusPanel
+        }
+    }
+
+    private var statusPanel: some View {
+        NavigationStack {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("已装配插件")
+                    .font(.headline)
+
+                if host.activatedOrder.isEmpty {
+                    Text("清单里还没有插件。")
+                        .foregroundStyle(.secondary)
+                } else {
+                    ForEach(Array(host.activatedOrder.enumerated()), id: \.element) { index, id in
+                        Text("\(index + 1). \(id.rawValue)")
+                            .font(.body.monospaced())
+                    }
+                }
+
+                Spacer()
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding()
+            .navigationTitle("音频播放器")
+        }
     }
 }
