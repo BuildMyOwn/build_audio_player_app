@@ -1,6 +1,7 @@
 import KitPluginRuntime
 import PluginPlayback
 import PluginLibrary
+import PluginPlayer
 import SwiftUI
 
 /// 宿主清单：App 只声明「要哪些插件、谁依赖谁、什么外观、存哪儿」。
@@ -14,6 +15,7 @@ enum AppManifest {
             entries: [
                 .init(id: .playback, make: { PlaybackPlugin() }),
                 .init(id: .library, requires: [.playback], make: { LibraryPlugin() }),
+                .init(id: .player, requires: [.playback], make: { PlayerPlugin() }),
             ],
             theme: Theme(
                 accent: .accentColor,

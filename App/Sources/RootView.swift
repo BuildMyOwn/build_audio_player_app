@@ -1,42 +1,41 @@
 import KitPluginRuntime
 import SwiftUI
 
-/// 装配状态面板：在插件交出界面之前，宿主先把「谁被装配了、按什么顺序」摊开给人看。
+/// 宿主只负责摆放插件交出来的视图，自己不写任何业务界面。
 ///
-/// 装配顺序由依赖拓扑决定，不是清单书写顺序——面板的价值就在于让这件事可见。
+/// 这里刻意**不**给插件视图再包一层 `NavigationStack`：插件交出来的视图必须自洽
+/// （曲库插件自己带导航栈和搜索框），宿主再包一层会出现两层导航栏。
 struct RootView: View {
     let host: PluginHost
 
+    @State private var selection: Tab = .library
+
+    private enum Tab: Hashable {
+        case library
+        case player
+    }
+
     var body: some View {
-        // 插件交出来的视图自带导航栈，宿主不能再包一层。
-        if let library = host.view(.library) {
-            library
-        } else {
-            statusPanel
+        TabView(selection: $selection) {
+            tab(.library, title: "曲库", systemImage: "music.note.list", as: .library)
+            tab(.player, title: "播放器", systemImage: "play.circle", as: .player)
         }
     }
 
-    private var statusPanel: some View {
-        NavigationStack {
-            VStack(alignment: .leading, spacing: 12) {
-                Text("已装配插件")
-                    .font(.headline)
-
-                if host.activatedOrder.isEmpty {
-                    Text("清单里还没有插件。")
-                        .foregroundStyle(.secondary)
-                } else {
-                    ForEach(Array(host.activatedOrder.enumerated()), id: \.element) { index, id in
-                        Text("\(index + 1). \(id.rawValue)")
-                            .font(.body.monospaced())
-                    }
-                }
-
-                Spacer()
+    @ViewBuilder
+    private func tab(_ id: PluginID, title: String, systemImage: String, as tab: Tab) -> some View {
+        Group {
+            if let view = host.view(id) {
+                view
+            } else {
+                ContentUnavailableView(
+                    "插件未提供界面",
+                    systemImage: "questionmark.square.dashed",
+                    description: Text("\(id.rawValue) 没有交出视图")
+                )
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding()
-            .navigationTitle("音频播放器")
         }
+        .tabItem { Label(title, systemImage: systemImage) }
+        .tag(tab)
     }
 }
