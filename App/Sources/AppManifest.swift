@@ -1,6 +1,7 @@
 import KitPluginRuntime
-import PluginPlayback
 import PluginLibrary
+import PluginNowPlaying
+import PluginPlayback
 import PluginPlayer
 import SwiftUI
 
@@ -16,6 +17,7 @@ enum AppManifest {
                 .init(id: .playback, make: { PlaybackPlugin() }),
                 .init(id: .library, requires: [.playback], make: { LibraryPlugin() }),
                 .init(id: .player, requires: [.playback], make: { PlayerPlugin() }),
+                .init(id: .nowPlaying, requires: [.playback], make: { NowPlayingPlugin() }),
             ],
             theme: Theme(
                 accent: .accentColor,

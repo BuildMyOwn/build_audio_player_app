@@ -5,6 +5,7 @@ options:
     iOS: "17.0"
   createIntermediateGroups: true
   generateEmptyDirectories: true
+
 packages:
   KitPluginRuntime:
     path: Packages/KitPluginRuntime
@@ -14,14 +15,16 @@ packages:
     path: Packages/ProviderPlayback
   KitAudioEngine:
     path: Packages/KitAudioEngine
+  KitPlayerUI:
+    path: Packages/KitPlayerUI
   PluginPlayback:
     path: Packages/PluginPlayback
   PluginLibrary:
     path: Packages/PluginLibrary
-  KitPlayerUI:
-    path: Packages/KitPlayerUI
   PluginPlayer:
     path: Packages/PluginPlayer
+  PluginNowPlaying:
+    path: Packages/PluginNowPlaying
 
 targets:
   AudioPlayerApp:
@@ -68,11 +71,11 @@ targets:
       - package: KitPluginRuntime
       - package: ProviderLibrary
       - package: ProviderPlayback
-      - package: KitAudioEngine
+      - package: KitPlayerUI
       - package: PluginPlayback
       - package: PluginLibrary
-      - package: KitPlayerUI
       - package: PluginPlayer
+      - package: PluginNowPlaying
 
 schemes:
   AudioPlayerApp:
