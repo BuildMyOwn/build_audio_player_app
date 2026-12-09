@@ -1,4 +1,5 @@
 import KitPluginRuntime
+import PluginPlayback
 import SwiftUI
 
 /// 宿主清单：App 只声明「要哪些插件、谁依赖谁、什么外观、存哪儿」。
@@ -10,6 +11,7 @@ enum AppManifest {
     static func make() -> HostManifest {
         HostManifest(
             entries: [
+                .init(id: .playback, make: { PlaybackPlugin() }),
             ],
             theme: Theme(
                 accent: .accentColor,
