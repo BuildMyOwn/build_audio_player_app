@@ -28,6 +28,7 @@ struct AudioPlayerApp: App {
     private func activate() {
         guard !host.isActive else { return }
         do {
+            try SampleSeeder.seedIfNeeded(storage: AppManifest.make().storage)
             try host.activateAll()
         } catch {
             failure = String(describing: error)

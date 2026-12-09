@@ -16,6 +16,8 @@ packages:
     path: Packages/KitAudioEngine
   PluginPlayback:
     path: Packages/PluginPlayback
+  PluginLibrary:
+    path: Packages/PluginLibrary
 
 targets:
   AudioPlayerApp:
@@ -64,6 +66,7 @@ targets:
       - package: ProviderPlayback
       - package: KitAudioEngine
       - package: PluginPlayback
+      - package: PluginLibrary
 
 schemes:
   AudioPlayerApp:
