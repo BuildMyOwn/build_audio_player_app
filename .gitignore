@@ -1,0 +1,11 @@
+.DS_Store
+.build/
+.swiftpm/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcworkspace/xcuserdata/
+AudioPlayerApp.xcodeproj/
+App/Resources/Info.plist
+App/Resources/*.entitlements.bak
+temp/
